@@ -1,5 +1,7 @@
 -- session_id is a per-charger counter, so it is unique only together with charger_id.
 -- Demo data only: existing sessions/heartbeats/orphans are wiped.
+-- !! DEV ONLY — the TRUNCATE below also cascades into billing (flat_bill_sessions).
+-- !! On preprod / prod run 006_session_unique_per_charger_safe.sql instead.
 BEGIN;
 
 TRUNCATE heartbeats, orphan_messages, charging_sessions RESTART IDENTITY CASCADE;
